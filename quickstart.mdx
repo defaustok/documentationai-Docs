@@ -1,0 +1,131 @@
+---
+title: Getting Started with Tradelook
+description: Quickly set up your Tradelook account, verify your trading profile, and start exploring the community in just a few minutes.
+---
+
+## Prerequisites
+
+Before diving in, ensure you have:
+
+- An active trading account with a supported broker (e.g., Interactive Brokers, Alpaca, or Binance)
+- A government-issued ID for verification
+- Access to your broker's API keys for result verification
+
+<Callout kind="info">
+  Tradelook supports major brokers. Check the full list in your profile settings after signup.
+</Callout>
+
+## Create Your Account
+
+Follow these steps to register in under 2 minutes.
+
+<Steps>
+  <Step title="Visit the Signup Page" icon="external-link">
+    Navigate to `https://app.tradelook.com/signup`.
+
+    Click **Sign Up** and choose your preferred method.
+  </Step>
+  <Step title="Enter Your Details" icon="user">
+    Provide your email, create a strong password, and agree to terms.
+
+    Verify your email via the confirmation link sent to your inbox.
+  </Step>
+  <Step title="Connect Broker" icon="link">
+    Select your broker and authorize Tradelook to fetch verified trade data.
+  </Step>
+</Steps>
+
+## Verify Your Trading Profile
+
+Profile verification ensures your trades display as authentic to the community.
+
+<Tabs>
+  <Tab title="Interactive Brokers" icon="settings">
+    <Steps>
+      <Step title="Generate API Key">
+        Log into your IBKR account and create a read-only API key.
+      </Step>
+      <Step title="Paste in Tradelook">
+        Return to Tradelook, enter your Account ID and API key.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Alpaca" icon="zap">
+    <Steps>
+      <Step title="Get API Credentials">
+        From Alpaca dashboard, copy your API Key ID and Secret Key.
+      </Step>
+      <Step title="Submit for Verification">
+        Paste both into Tradelook's verification form.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Verification takes 1-5 minutes. You'll see a green badge once approved.
+</Callout>
+
+## Tour the Dashboard
+
+After login at `https://dashboard.tradelook.com`, explore these key areas:
+
+<Columns cols={3}>
+  <Card title="Your Trades" icon="trending-up" href="#your-trades">
+    View verified P&L, win rate, and performance charts.
+  </Card>
+  <Card title="Community Feed" icon="users" href="#feed">
+    Follow top traders and see real-time posts.
+  </Card>
+  <Card title="Discover" icon="search" href="#discover">
+    Find strategies matching your risk profile.
+  </Card>
+</Columns>
+
+## Create Your First Post
+
+Share your insights with the community.
+
+<Steps>
+  <Step title="Click Post" icon="plus">
+    Hit the **+ New Post** button on the dashboard.
+  </Step>
+  <Step title="Add Content" icon="edit">
+    Write your analysis, attach charts, and tag strategies (e.g., `#scalping`).
+  </Step>
+  <Step title="Share Verified Data" icon="check-circle">
+    Auto-include your latest verified trade stats.
+
+    <CodeGroup tabs="JSON Preview">
+      ```json
+      {
+        "trade": {
+          "symbol": "AAPL",
+          "entry": 150.25,
+          "exit": 155.80,
+          "pnl": "+3.67%",
+          "timestamp": "2024-01-15T14:30:00Z"
+        }
+      }
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Publish" icon="send">
+    Review and post. Gain visibility as others engage!
+  </Step>
+</Steps>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Join Discussions" icon="message-circle" href="/introduction">
+    Dive into forums and live chats.
+  </Card>
+  <Card title="Advanced Features" icon="star" href="/authentication">
+    Unlock premium analytics and API access.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  You're now live on Tradelook! Follow traders, share wins, and grow your network.
+</Callout>

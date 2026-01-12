@@ -1,0 +1,171 @@
+---
+title: Integrations and Connections
+description: Learn how to connect Tradelook with external trading platforms and tools to automate verification and enhance your sharing capabilities.
+---
+
+## Overview
+
+Tradelook integrates seamlessly with popular brokerage accounts and trading platforms. You link your accounts to enable automatic trade verification, import historical data, and set up real-time notifications. These connections ensure your shared results on Tradelook are accurate and trusted by the community.
+
+<Columns cols={3}>
+  <Card title="Brokerage Linking" icon="link" href="#brokerage-linking">
+    Connect accounts like Alpaca or Interactive Brokers for auto-verification.
+  </Card>
+  <Card title="App Integrations" icon="plug" href="#third-party">
+    Sync with TradingView, MetaTrader, and more.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Receive trade alerts and updates instantly.
+  </Card>
+</Columns>
+
+## Link Brokerage Accounts
+
+Linking your brokerage account automates trade verification. Tradelook pulls confirmed positions and P&L data directly, eliminating manual uploads.
+
+<Callout kind="info">
+  Supported brokers include Alpaca, Interactive Brokers, and TD Ameritrade. Check the dashboard for the latest list.
+</Callout>
+
+<Steps>
+  <Step title="Navigate to Integrations" icon="settings">
+    Go to your Tradelook dashboard > Settings > Integrations.
+  </Step>
+  <Step title="Select Broker" icon="link">
+    Choose your broker and click "Connect".
+  </Step>
+  <Step title="Authorize Access" icon="shield">
+    Log in to your broker account and grant read-only permissions for trades and balances.
+  </Step>
+  <Step title="Verify Connection" icon="check-circle">
+    Tradelook tests the link and shows a success message. Trades sync within minutes.
+  </Step>
+</Steps>
+
+## Third-Party Trading App Integrations
+
+Integrate Tradelook with apps like TradingView for signals or MetaTrader for execution data.
+
+<Tabs>
+  <Tab title="TradingView" icon="activity">
+    Export signals to Tradelook for community sharing.
+
+    <CodeGroup tabs="Pine Script">
+    ````pine
+    //@version=5
+    indicator("Tradelook Signal", overlay=true)
+    buySignal = ta.crossover(ta.sma(close, 14), ta.sma(close, 28))
+    plotshape(buySignal, style=shape.labelup, location=location.belowbar, color=color.green, text="BUY")
+
+    // Post to Tradelook webhook
+    if buySignal
+        request.security(syminfo.tickerid, "1", webhook("https://api.example.com/tradelook/v1/webhooks/tradingview", json={action: "buy", symbol: syminfo.ticker}))
+    ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="MetaTrader 5" icon="terminal">
+    Use MQL5 script to sync trades.
+
+    ````mql5
+    #include <Trade\Trade.mqh>
+    void OnTrade()
+    {
+        if(HistorySelect(0,TimeCurrent()))
+        {
+            ulong ticket = HistoryDealGetTicket(HistoryDealsTotal()-1);
+            string symbol = HistoryDealGetString(ticket, DEAL_SYMBOL);
+            double profit = HistoryDealGetDouble(ticket, DEAL_PROFIT);
+            
+            string payload = "{\"ticket\":" + IntegerToString(ticket) + ",\"symbol\":\"" + symbol + "\",\"profit\":" + DoubleToString(profit,2) + "}";
+            WebRequest("POST", "https://api.example.com/tradelook/v1/webhooks/mt5", NULL, NULL, 10000, payload, payload_len, result, result_len);
+        }
+    }
+    ````
+  </Tab>
+</Tabs>
+
+## Set Up Notifications and Webhooks
+
+Webhooks notify your external tools of new verified trades or account updates from Tradelook.
+
+<ParamField path="webhook_url" param-type="string" required="true">
+  Your endpoint to receive POST requests, e.g., `https://your-webhook-url.com/tradelook`.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="false">
+  Bearer `{YOUR_TOKEN}` for secure payloads.
+</ParamField>
+
+Configure in dashboard: Settings > Webhooks > Add New.
+
+<Request tabs="cURL,JavaScript" show-lines="true">
+```bash
+curl -X POST https://api.example.com/tradelook/v1/webhooks \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://your-webhook-url.com/tradelook",
+    "events": ["trade_verified", "pnl_update"]
+  }'
+```
+
+```javascript
+const response = await fetch('https://api.example.com/tradelook/v1/webhooks', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    url: 'https://your-webhook-url.com/tradelook',
+    events: ['trade_verified', 'pnl_update']
+  })
+});
+```
+</Request>
+
+<Response tabs="200">
+```json
+{
+  "success": true,
+  "webhook_id": "wh_123abc456def"
+}
+```
+</Response>
+
+## Data Import from Popular Platforms
+
+Import historical trades from CSV exports or APIs.
+
+<Tabs>
+  <Tab title="CSV Upload" icon="upload">
+    Download CSV from your broker and upload via dashboard.
+  </Tab>
+  <Tab title="API Import" icon="database">
+    Use Tradelook API for bulk import.
+
+    <CodeGroup tabs="Python">
+    ````python
+    import requests
+
+    url = "https://api.example.com/tradelook/v1/trades/import"
+    files = {'file': open('trades.csv', 'rb')}
+    headers = {'Authorization': 'Bearer YOUR_API_KEY'}
+
+    response = requests.post(url, files=files, headers=headers)
+    print(response.json())
+    ````
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Imports process asynchronously. Check status in dashboard > Imports.
+</Callout>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Connection fails**: Verify API keys and permissions.
+- **Data not syncing**: Ensure broker supports real-time feeds.
+
+</Expandable>

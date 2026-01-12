@@ -1,0 +1,133 @@
+---
+title: Core Features of Tradelook
+description: Dive into the essential tools and functionalities that enable traders to view verified results, share strategies, and engage with the community.
+---
+
+## Core Features Overview
+
+Tradelook empowers you to discover proven trading strategies, share your own results, discuss ideas in real-time, and track your performance with precision. Browse trader profiles with blockchain-verified PnL statements, post detailed trade journals, join topic-based forums, and access a customizable analytics dashboard.
+
+<Columns cols={2}>
+  <Card title="Verified Results" icon="check-circle" href="#browsing-verified-results">
+    Explore authentic trading performance data from verified users.
+  </Card>
+  <Card title="Share Experiences" icon="share-2" href="#sharing-experiences">
+    Publish your trades, strategies, and lessons learned.
+  </Card>
+  <Card title="Community Forums" icon="message-circle" href="#community-forums">
+    Engage in discussions and collaborate with fellow traders.
+  </Card>
+  <Card title="Analytics Dashboard" icon="bar-chart-3" href="#analytics-dashboard">
+    Monitor your portfolio and performance metrics in one place.
+  </Card>
+</Columns>
+
+## Browsing Verified Trading Results
+
+Access a feed of real trading outcomes backed by on-chain verification. Each result displays profit/loss, win rate, risk metrics, and trade history without relying on self-reported data.
+
+<Steps>
+  <Step title="Search Traders" icon="search">
+    Use the search bar to find traders by asset, strategy, or performance metrics.
+  </Step>
+  <Step title="View Profile" icon="user">
+    Click any profile to see verified PnL charts and trade breakdowns.
+  </Step>
+  <Step title="Analyze Details" icon="zoom-in">
+    Dive into individual trades with entry/exit points and rationale.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Look for the blue verification badge to ensure results are tamper-proof via blockchain.
+</Callout>
+
+## Sharing Personal Trading Experiences
+
+You can post detailed journals, screenshots, and automated trade imports to build your reputation. Others follow and replicate your strategies directly.
+
+<Tabs>
+  <Tab title="Web Upload" icon="globe">
+    Drag and drop trade logs or connect your broker account for auto-sync.
+  </Tab>
+  <Tab title="Mobile App" icon="smartphone">
+    Snap charts from your trading app and add notes on the go.
+  </Tab>
+  <Tab title="API Integration" icon="code">
+    Automate sharing with code.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const tradelook = require('tradelook-sdk');
+      await tradelook.shareTrade({
+        symbol: 'BTCUSD',
+        entry: 65000,
+        exit: 68000,
+        pnl: '+4.6%',
+        apiKey: 'YOUR_API_KEY'
+      });
+      ```
+      ```python
+      import tradelook
+      tradelook.share_trade(
+        symbol='BTCUSD',
+        entry=65000,
+        exit=68000,
+        pnl='+4.6%',
+        api_key='YOUR_API_KEY'
+      )
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Community Forums and Discussions
+
+Join threaded discussions on strategies, market analysis, and live events. Upvote insights, follow experts, and participate in challenges.
+
+Use topic tags like `#BTC`, `#Options`, or `#AlgoTrading` to find relevant threads. Moderators ensure high-quality content.
+
+```mermaid
+graph TD
+    A[Post Idea] --> B[Community Feedback]
+    B --> C[Refine Strategy]
+    C --> D[Share Verified Results]
+    D --> A
+```
+
+## Personal Analytics Dashboard
+
+Your dashboard aggregates trades from connected brokers, calculates Sharpe ratio, drawdown, and benchmarks against top traders.
+
+<Expandable title="Customize Metrics" default-open="true">
+  Add widgets for:
+
+  | Metric          | Description                          |
+  |-----------------|--------------------------------------|
+  | Sharpe Ratio   | Risk-adjusted returns                |
+  | Max Drawdown   | Largest peak-to-trough decline       |
+  | Win Rate       | Percentage of profitable trades      |
+  | PNL Attribution| Performance by asset/strategy        |
+
+  Connect via API:
+
+  <ParamField path="broker" param-type="string" required="true">
+    Your broker identifier, e.g., `binance` or `ibkr`.
+  </ParamField>
+</Expandable>
+
+<Callout kind="success">
+  Sync your first broker account today to unlock full analytics.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up in 5 minutes.
+  </Card>
+  <Card title="API Docs" icon="book-open" href="/authentication">
+    Integrate programmatically.
+  </Card>
+  <Card title="Support" icon="help-circle" href="/help-center">
+    Get assistance.
+  </Card>
+</Columns>

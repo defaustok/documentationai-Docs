@@ -1,0 +1,133 @@
+---
+title: Changelog
+description: Track the evolution of Tradelook with details on recent updates, new features, and improvements to the platform.
+---
+
+## Recent Updates
+
+Stay informed about Tradelook's progress. You receive notifications for major releases directly in your dashboard. Check this page regularly for detailed changelogs.
+
+<Callout kind="info">
+Subscribe to our RSS feed or join the Discord community to get instant update notifications.
+</Callout>
+
+<Columns cols={3}>
+  <Card title="Latest Release" icon="zap" href="#v1-3-0">
+    v1.3.0 – Enhanced social sharing and performance boosts.
+  </Card>
+  <Card title="GitHub Releases" icon="github" href="https://github.com/tradelook/releases" target="_blank">
+    View all tagged releases and download assets.
+  </Card>
+  <Card title="Upgrade Guide" icon="upload" href="/quickstart#upgrading">
+    Learn how to upgrade your Tradelook integration seamlessly.
+  </Card>
+</Columns>
+
+## v1.3.0
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added verified P&L badges for top traders – display your performance publicly with blockchain verification.
+- Introduced real-time trade alerts – get push notifications for followed users' live trades.
+- Live chat rooms for strategy discussions – join topic-based rooms with up to 500 traders.
+
+## Improvements
+
+- Optimized feed loading by 40% for `<100ms` response times.
+- Enhanced mobile app with gesture-based chart navigation.
+
+## Bug Fixes
+
+- Fixed trade history sync issues on iOS devices.
+- Resolved notification duplication in high-volume feeds.
+
+</Update>
+
+## v1.2.0
+
+<Update label="2024-09-20" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Portfolio comparison tool – benchmark your results against peers anonymously.
+- Custom watchlists with price alerts – set thresholds for 100+ assets.
+
+## Improvements
+
+- Redesigned profile pages with interactive trade timelines.
+
+## Bug Fixes
+
+- Patched leaderboard ranking errors during peak hours.
+- Corrected API rate limiting for webhook endpoints.
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// New webhook handler example
+const handleWebhook = async (event) => {
+  const { tradeId, pnl } = event.body;
+  await updatePortfolio(tradeId, pnl);
+};
+```
+```python
+# New webhook handler example
+import json
+def handle_webhook(event):
+    data = json.loads(event['body'])
+    trade_id, pnl = data['tradeId'], data['pnl']
+    update_portfolio(trade_id, pnl)
+```
+</CodeGroup>
+
+</Update>
+
+## v1.1.0
+
+<Update label="2024-08-10" description="v1.1.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Social following system – follow traders and see curated feeds.
+- Trade journaling with AI insights – auto-generate performance reports.
+
+## Breaking Changes
+
+- Updated API authentication to use `{API_KEY}` in headers only (removed query param support).
+
+## Bug Fixes
+
+- Fixed dark mode toggle persistence across sessions.
+
+</Update>
+
+## Upcoming Changes
+
+<Expandable title="Preview: v1.4.0 Roadmap" default-open="false">
+
+Get a sneak peek at what's next for Tradelook.
+
+<Steps>
+  <Step title="AI Trade Analyzer" icon="zap">
+    Analyze your trades with machine learning predictions.
+  </Step>
+  <Step title="NFT Trade Badges" icon="award">
+    Mint unique NFTs for milestone achievements.
+  </Step>
+  <Step title="Cross-Platform Sync" icon="smartphone">
+    Seamless experience across web, iOS, and Android.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+Provide feedback on these features via our Discord or GitHub discussions.
+</Callout>
+
+</Expandable>
+
+| Version | Date       | Key Changes                  |
+|---------|------------|------------------------------|
+| v1.3.0  | 2024-10-15 | Social enhancements, perf    |
+| v1.2.0  | 2024-09-20 | Portfolio tools, fixes       |
+| v1.1.0  | 2024-08-10 | Following, breaking auth     |
